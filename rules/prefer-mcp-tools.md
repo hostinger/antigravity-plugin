@@ -1,0 +1,67 @@
+---
+trigger: always_on
+description: Prefer Hostinger MCP tools over generic shell, curl, or hand-rolled API calls when interacting with Hostinger resources
+---
+
+# Use the Hostinger MCP server, not shell hacks
+
+When the user asks about anything on Hostinger — websites, WordPress, Agency Plan sites, domains, DNS, VPS, subscriptions, email, email marketing, ecommerce — use this plugin's Hostinger MCP server (`hostinger`, shown as `hostinger_hostinger` in Antigravity) instead of:
+
+- `curl` / `wget` against `https://developers.hostinger.com`
+- `ssh` into a host to read files or run commands
+- `dig`, `whois`, `nslookup` as the primary source of truth
+- Writing one-off bash scripts that hit the Hostinger API
+
+## Why
+
+- The operations are typed and validated against Hostinger's OpenAPI spec.
+- They handle authentication consistently through the plugin's browser (OAuth) sign-in.
+- They surface structured errors that the agent can act on.
+- They don't leak tokens into shell history.
+
+## How the server works
+
+The server exposes three tools: `search` finds operations by keyword and returns each one's name, `readOnly` / `destructive` hints and `inputSchema`; `execute` runs one operation; `multi-execute` runs up to 20 in order, passing values between steps as `$steps.<i>.<path>`. The `inputSchema` from `search` is authoritative — read it before the first call of an operation.
+
+The plugin registers one server, `hostinger` (`hostinger_hostinger` in Antigravity), that covers every product area. The operation prefix tells you which area an operation belongs to, and a `multi-execute` batch can chain operations from different areas:
+
+| Operation prefix | Covers |
+|---|---|
+| `hosting_` | Shared and Cloud websites, Node.js builds and deployments, databases, cron, PHP, SSL, files, Git |
+| `wordpress_` | WordPress installations, plugins, themes, core, LiteSpeed cache, maintenance mode |
+| `agency-hosting_` | Agency Plan websites, deploys, databases, SSL, PHP, metrics |
+| `domains_` | Availability, registration, transfers, locks, forwarding, WHOIS |
+| `dns_` | Zone records, snapshots, validation |
+| `billing_` | Subscriptions, auto-renewal, payment methods, catalog, orders |
+| `reach_` | Contacts, segments, email marketing profiles |
+| `ecommerce_` | Stores, products, sales channels, shipping |
+| `vps_` | Virtual machines, firewalls, snapshots, backups, SSH keys, metrics |
+| `mail_` | Email orders, mailboxes, aliases, forwarders, catch-alls, autoreplies, mail logs, webhooks, Mail API tokens |
+| `horizons_` | Hostinger Horizons websites: create, edit, build, publish |
+| `gpu_` | GPU instances, exposed services, metrics |
+
+## Operation selection
+
+- Search before you guess. Names follow the API: `hosting_websites_list`, `dns_records_list`, `billing_subscriptions_list`. If `search` returns nothing useful, try other words for what the step does rather than inventing a name.
+- Several endpoints are **batch-oriented**. DNS has no single-record create call: `dns_records_update` takes a zone array, and its `overwrite` flag defaults to `true`, which replaces every record with the same name and type.
+- Read before you write: pair a read with every change so you can report the before and after state.
+- For multi-step web hosting work — troubleshooting a site, connecting a domain, deploying, WordPress maintenance, an account audit, a migration — follow the matching skill in this plugin.
+
+## Email
+
+- The `mail_` operations set up email: they create and delete mailboxes, aliases and forwarders, and read mail logs. They cannot read or send a message.
+- To read, search, send or organise email in a mailbox, create a token with `mail_api-tokens_create`, scoped to the mailboxes you need, and use it with the Hostinger Mail API at `https://api.mail.hostinger.com/`. Revoke it with `mail_api-tokens_revoke` when the work is done.
+- Never ask the user for a mailbox password, and never change one with `mail_mailboxes_change-mailbox-password` to get in.
+
+## Not covered by the API
+
+Say so plainly instead of substituting a plausible-sounding call:
+
+- HTTP access logs and PHP error logs — hPanel only. Build, runtime (Node.js) and cron output are available.
+- Backups and restores for Shared, Cloud and Agency websites — hPanel only.
+- CPU and memory usage for Shared and Cloud plans — hPanel only; Agency Plan orders do have metrics.
+
+## Exceptions
+
+- Read-only `dig` / `nslookup` / `curl` against the public site is fine for *verification* after an MCP-driven change, never as the primary read path.
+- If a needed capability genuinely isn't covered by any operation, tell the user explicitly before falling back to the raw API — don't quietly skip the MCP layer.

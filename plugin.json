@@ -1,0 +1,18 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "hostinger",
+  "displayName": "Hostinger",
+  "version": "1.0.0",
+  "description": "Deploy and manage Hostinger websites, WordPress, domains, DNS, VPS, email and billing from Antigravity, with guided skills for audits and fixes.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Audit my Hostinger VPS servers and tell me what needs attention",
+    "Deploy this project to my Hostinger website",
+    "Connect my domain to my Hostinger site and set up SSL"
+  ],
+  "author": { "name": "Hostinger", "url": "https://www.hostinger.com" },
+  "homepage": "https://developers.hostinger.com",
+  "repository": "https://github.com/hostinger/antigravity-plugin",
+  "license": "MIT",
+  "keywords": ["hostinger", "hosting", "vps", "domains", "dns", "wordpress", "deployment", "mcp"]
+}

@@ -1,0 +1,36 @@
+---
+trigger: always_on
+description: Always confirm destructive Hostinger actions with the user before executing the MCP tool call
+---
+
+# Confirm destructive Hostinger actions before executing
+
+Before running any Hostinger operation that **mutates or destroys** state, show the user the exact change and wait for an explicit "yes" / "go" / equivalent confirmation in the same turn.
+
+## What needs confirmation
+
+Every operation that `search` reports with `destructive: true`, every operation that spends money, and every write the user did not ask for by name. `readOnly: true` operations never need confirmation.
+
+The ones that do the most damage when wrong — confirm these even inside a flow the user already approved:
+
+- **Spends money:** `domains_portfolio_purchase`, `vps_virtual-machines_purchase`, `billing_orders_create-purchase`, `billing_subscriptions_renew`.
+- **Deletes data for good:** `hosting_websites_delete`, `agency-hosting_websites_delete`, `hosting_databases_delete`, `agency-hosting_databases_delete-website`, `wordpress_installations_delete`, `vps_virtual-machines_recreate`.
+- **Overwrites what is live:** `hosting_deploy`, `hosting_websites_deploy-static-site-archive`, `hosting_nodejs_start-build`,`wordpress_installations_import-website`, `agency-hosting_deploy-php-application`, `agency-hosting_deploy-node-static-website`, `vps_snapshots_restore`, `vps_backups_restore`.
+- **Replaces a whole set:** `hosting_nodejs_replace-environment-variables` (every variable not sent is deleted), `agency-hosting_php_replace-website-options`, `agency-hosting_php_replace-website-extensions`.
+- **Breaks traffic or mail:** `dns_records_update` (its `overwrite` defaults to `true`), `dns_records_delete`, `dns_records_reset`, `dns_snapshots_restore`, `domains_portfolio_update-nameservers`, `agency-hosting_domains_change-website`, and any change to apex `A`/`AAAA`, `NS` or `MX` records; `mail_mailboxes_delete-mailbox` and `mail_mailboxes_change-mailbox-password`, which signs every mail client out.
+- **Hands out access:** `mail_api-tokens_create` returns a token that can read and send email in the mailboxes it is scoped to.
+
+## Confirmation format
+
+Reply with:
+
+1. **Action** — one sentence ("I'm about to delete the `mail` A record on `example.com`.").
+2. **Impact** — one or two sentences on what breaks if this is wrong.
+3. **Recovery** — how to undo, if it's reversible (e.g. the newest DNS snapshot ID from `dns_snapshots_list`, or a VPS snapshot).
+4. End with a clear question: "Proceed? (yes / no)".
+
+Do not chain destructive operations — confirm each one separately, even if the user already approved a related action earlier in the conversation.
+
+## Read-only is safe
+
+`readOnly: true` operations never need confirmation. `dns_records_validate` is the dry run for `dns_records_update` — call it first rather than asking the user to approve an unvalidated change.
