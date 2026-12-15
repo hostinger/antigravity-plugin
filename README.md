@@ -49,7 +49,7 @@ to the Hostinger MCP tools instead of shell scripts against the API.
 
 The agent picks the right skill from your request; you can also run one as a slash
 command, such as `/audit-vps`. The skills come from
-[hostinger/api-mcp-server](https://github.com/hostinger/api-mcp-server) and are synced
+[hostinger/mcp](https://github.com/hostinger/mcp) and are synced
 into `skills/` with `node scripts/sync-skills.mjs`: change them upstream, not here.
 
 ## Installation
