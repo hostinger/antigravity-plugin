@@ -1,6 +1,6 @@
 ---
-trigger: always_on
-description: Prefer Hostinger MCP tools over generic shell, curl, or hand-rolled API calls when interacting with Hostinger resources
+trigger: model_decision
+description: Apply when the task involves Hostinger websites, WordPress, domains, DNS, VPS, email, billing or other Hostinger resources; prefer the Hostinger MCP tools over shell, curl or hand-rolled API calls. Not for other providers or local-only coding
 ---
 
 # Use the Hostinger MCP server, not shell hacks
@@ -39,6 +39,7 @@ The plugin registers one server, `hostinger` (`hostinger_hostinger` in Antigravi
 | `mail_` | Email orders, mailboxes, aliases, forwarders, catch-alls, autoreplies, mail logs, webhooks, Mail API tokens |
 | `horizons_` | Hostinger Horizons websites: create, edit, build, publish |
 | `gpu_` | GPU instances, exposed services, metrics |
+| `agent-readiness_` | AI agent readiness scans and checks for a live website |
 
 ## Operation selection
 
