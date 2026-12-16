@@ -44,7 +44,8 @@ Five **VPS skills** for KVM plans:
 And `make-website-agent-ready`, which scans a live site for AI agent readiness and
 fixes the failed checks in your codebase.
 
-Two always-on **rules** ask before any destructive or paid action, and steer the agent
+Two **rules** keep the agent safe and on track: one is always on and asks before any
+destructive or paid action; the other loads only for Hostinger tasks and steers the agent
 to the Hostinger MCP tools instead of shell scripts against the API.
 
 The agent picks the right skill from your request; you can also run one as a slash
@@ -109,6 +110,12 @@ agy plugin install .                  # install your local copy
 ```
 
 A daily `mcp-sync` workflow opens a PR when a new `@hostinger/mcp` release changes the skills.
+
+## Terms
+
+By using this plugin you agree to Hostinger's
+[Terms of Service](https://www.hostinger.com/legal/universal-terms-of-service-agreement).
+The plugin's code is released under the [MIT License](LICENSE).
 
 ## Links
 
