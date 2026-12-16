@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "hostinger",
   "displayName": "Hostinger",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Deploy and manage Hostinger websites, WordPress, domains, DNS, VPS, email and billing from Antigravity, with guided skills for audits and fixes.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

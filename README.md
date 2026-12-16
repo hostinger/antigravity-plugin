@@ -20,7 +20,7 @@ A single remote Hostinger MCP server at `https://mcp.hostinger.com`, covering:
 | Subscriptions & Payments | Subscriptions, payment methods, catalog, orders |
 | VPS | Virtual servers, firewalls, snapshots, monitoring |
 
-Plus six **web hosting skills** for Shared, Cloud and Agency plans:
+Plus seven **web hosting skills** for Shared, Cloud and Agency plans:
 
 | Skill | Use for |
 |---|---|
@@ -30,6 +30,7 @@ Plus six **web hosting skills** for Shared, Cloud and Agency plans:
 | `maintain-wordpress` | Updates and vulnerability checks across one or all WordPress sites |
 | `audit-hosting` | Read-only review of the whole hosting account with a prioritised to-do list |
 | `migrate-to-hosting` | Move a site from another host, tested before DNS moves |
+| `edit-website-files` | Read, search and change a live site's files, and run commands on its server |
 
 Five **VPS skills** for KVM plans:
 
